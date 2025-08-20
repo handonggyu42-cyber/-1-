@@ -1,0 +1,13 @@
+body {
+  font-family: 'Roboto', 'Montserrat', 'Poppins', sans-serif;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+header { padding: 1rem; border-bottom: 1px solid #ddd; }
+.beta { color: red; font-size: 0.8em; }
+.button-row { display: flex; gap: 0.5rem; }
+.btn { flex: 1; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card { margin: 1rem; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.hidden { display: none; }
+.answer-card { margin-top: 1rem; padding: 1rem; background: #f9f9f9; border-radius: 8px; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beta App</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>홈 화면 <span class="beta">Beta</span></h1>
+    <nav class="button-row">
+      <button class="btn">Giants</button>
+      <button class="btn">Tigers</button>
+      <button class="btn">티켓베이</button>
+      <button class="btn">번개장터</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="tools" class="card">
+      <h2>도구 페이지</h2>
+      <button onclick="toggleSection('calc')">계산기</button>
+      <div id="calc" class="hidden">
+        <input type="number" id="num1"> + <input type="number" id="num2">
+        <button onclick="calculate()">=</button>
+        <p id="calc-result"></p>
+      </div>
+
+      <button onclick="toggleSection('profit')">이익 계산기</button>
+      <div id="profit" class="hidden">
+        <input type="number" id="buy" placeholder="구매 금액">
+        <input type="number" id="sell" placeholder="판매 금액">
+        <button onclick="profit()">계산</button>
+        <p id="profit-result"></p>
+      </div>
+
+      <button onclick="toggleSection('records')">구매/판매 내역 기록</button>
+      <div id="records" class="hidden">
+        <input type="date" id="date">
+        <input type="text" id="item" placeholder="상품명">
+        <input type="number" id="qty" placeholder="수량">
+        <input type="number" id="amount" placeholder="금액">
+        <select id="type">
+          <option value="buy">구매</option>
+          <option value="sell">판매</option>
+        </select>
+        <button onclick="addRecord()">추가</button>
+        <table id="record-table">
+          <thead><tr><th>날짜</th><th>상품명</th><th>수량</th><th>금액</th><th>구분</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="summary"></p>
+      </div>
+    </section>
+
+    <section id="market" class="card">
+      <h2>평균 시세</h2>
+      <input type="text" placeholder="검색어 입력">
+      <button>검색</button>
+      <div class="answer-card">GPT 답변이 여기에 표시됩니다.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
